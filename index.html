@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joshua Morrison — Software Engineer</title>
+<style>
+  :root{
+    --bg: #faf8f4;
+    --ink: #1b1b1b;
+    --ink-soft: #6b6862;
+    --accent: #d9662b;
+    --accent-soft: #f2c9a8;
+    --line: #e5e0d5;
+    --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--sans);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit; text-decoration:none;}
+
+  .page{max-width:640px; margin:0 auto; padding:110px 24px 80px;}
+
+  /* HERO */
+  .eyebrow{font-size:13px; color:var(--ink-soft); letter-spacing:0.5px; margin-bottom:18px;}
+  h1{font-size:clamp(28px, 4.5vw, 38px); font-weight:700; letter-spacing:-0.5px; margin-bottom:20px;}
+  p.lead{color:var(--ink-soft); font-size:16px; max-width:520px; margin-bottom:16px;}
+
+  section{margin-top:72px;}
+  .section-label{
+    font-size:12px; letter-spacing:1.5px; text-transform:uppercase;
+    color:var(--ink-soft); margin-bottom:20px;
+  }
+
+  /* ABOUT */
+  .about p{color:var(--ink-soft); font-size:15.5px; max-width:540px; margin-bottom:14px;}
+  .stack{color:var(--ink-soft); font-size:14px; margin-top:8px;}
+  .stack b{color:var(--ink); font-weight:600;}
+
+  /* PROJECTS — orb trigger */
+  .project-row{display:flex; flex-direction:column; gap:0;}
+  .project{
+    display:flex; align-items:center; gap:18px;
+    padding:20px 0;
+    border-bottom:1px solid var(--line);
+    cursor:pointer;
+  }
+  .project:first-child{border-top:1px solid var(--line);}
+  .orb{
+    width:14px; height:14px; border-radius:50%;
+    background:var(--accent-soft);
+    border:2px solid var(--accent);
+    flex-shrink:0;
+    transition:transform .2s ease;
+  }
+  .project:hover .orb{animation:shake .4s ease;}
+  @keyframes shake{
+    0%{transform:rotate(0deg);}
+    25%{transform:rotate(-14deg);}
+    50%{transform:rotate(12deg);}
+    75%{transform:rotate(-8deg);}
+    100%{transform:rotate(0deg);}
+  }
+  .project-info{flex:1;}
+  .project-title{font-size:16.5px; font-weight:600;}
+  .project-sub{font-size:13px; color:var(--ink-soft); margin-top:2px;}
+  .project-arrow{font-size:14px; color:var(--ink-soft); transition:transform .2s ease;}
+  .project:hover .project-arrow{transform:translateX(3px); color:var(--accent);}
+
+  /* CONTACT */
+  .contact-links{display:flex; gap:20px; margin-top:8px; flex-wrap:wrap;}
+  .contact-links a{
+    font-size:14.5px; color:var(--ink);
+    border-bottom:1px solid var(--line); padding-bottom:2px;
+  }
+  .contact-links a:hover{color:var(--accent); border-color:var(--accent);}
+
+  footer{margin-top:96px; font-size:13px; color:var(--ink-soft);}
+
+  /* MODAL */
+  .overlay{
+    position:fixed; inset:0;
+    background:rgba(20,18,14,0.5);
+    backdrop-filter:blur(3px);
+    display:none;
+    align-items:flex-start;
+    justify-content:center;
+    padding:64px 20px;
+    z-index:100;
+    overflow-y:auto;
+  }
+  .overlay.show{display:flex;}
+  .modal{
+    background:#fff;
+    border-radius:14px;
+    max-width:640px;
+    width:100%;
+    padding:32px 36px 36px;
+    box-shadow:0 20px 60px rgba(0,0,0,0.2);
+  }
+  .modal-head{display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:18px; gap:16px;}
+  .modal-title{font-size:19px; font-weight:700;}
+  .modal-sub{font-size:13px; color:var(--ink-soft); margin-top:4px;}
+  .close-btn{
+    font-size:13px; color:var(--ink-soft);
+    border:1px solid var(--line); border-radius:6px;
+    padding:6px 12px; cursor:pointer; background:none; flex-shrink:0;
+  }
+  .close-btn:hover{border-color:var(--ink); color:var(--ink);}
+  .modal p{font-size:14.5px; color:#3a382f; margin-bottom:12px;}
+  .modal-tags{display:flex; flex-wrap:wrap; gap:8px; margin:16px 0;}
+  .tag{font-size:12px; padding:5px 11px; border:1px solid var(--line); border-radius:20px; color:var(--ink-soft);}
+  .modal-links{display:flex; gap:16px; margin-top:8px;}
+  .modal-links a{font-size:13.5px; color:var(--accent); border-bottom:1px solid var(--accent-soft); padding-bottom:1px;}
+  .modal-links a:hover{border-color:var(--accent);}
+
+  @media (max-width:560px){
+    .page{padding-top:72px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="eyebrow">Denver, CO</div>
+  <h1>Joshua Morrison</h1>
+  <p class="lead">Software engineer building full-stack products and applied AI systems — React, Python, and LLM pipelines that reach production.</p>
+
+  <section class="about">
+    <div class="section-label">About Me</div>
+    <p>I'm a software engineer specializing in React, TypeScript, and Python, with full-stack experience building web applications and integrating AI-powered features. I'm comfortable owning a project end to end — frontend, backend, data, and deployment — and especially drawn to products where AI solves a real problem instead of being bolted on.</p>
+    <p>I'm a recent Computer Science graduate from Howard University. Outside of shipping code, I've coached high schoolers through UrbanTXT's technology entrepreneurship program, which keeps me anchored to why I got into this: making technology and opportunity more accessible.</p>
+    <p class="stack"><b>Stack:</b> JavaScript, TypeScript, Python, React, Three.js/WebGL, Tailwind CSS, Vite, FastAPI, REST APIs, Supabase (Postgres, Auth, Edge Functions), pgvector, LLM API integration (OpenAI, Gemini, Groq), RAG, Git/GitHub, Jest, pytest, Vercel, Netlify</p>
+  </section>
+
+  <section id="projects">
+    <div class="section-label">Projects</div>
+    <div class="project-row" id="projectRow">
+      <div class="project" data-project="0">
+        <div class="orb"></div>
+        <div class="project-info">
+          <div class="project-title">The Yard Exchange</div>
+          <div class="project-sub">React · TypeScript · Supabase · Tailwind</div>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+      <div class="project" data-project="1">
+        <div class="orb"></div>
+        <div class="project-info">
+          <div class="project-title">Emotional Blob AI</div>
+          <div class="project-sub">React · Three.js · Python · FastAPI · OpenAI · pgvector</div>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+      <div class="project" data-project="2">
+        <div class="orb"></div>
+        <div class="project-info">
+          <div class="project-title">AI Music Recommender</div>
+          <div class="project-sub">Python · Google Gemini · Streamlit</div>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+      <div class="project" data-project="3">
+        <div class="orb"></div>
+        <div class="project-info">
+          <div class="project-title">Luxury Hold AR</div>
+          <div class="project-sub">React · TypeScript · Three.js · 8th Wall</div>
+        </div>
+        <div class="project-arrow">→</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-label">Contact</div>
+    <p style="color:var(--ink-soft); font-size:15.5px; max-width:480px; margin-bottom:16px;">Open to full-stack, frontend, and AI-focused SWE roles — new grad to early-career.</p>
+    <div class="contact-links">
+      <a href="mailto:joshua.morrisonwg@gmail.com">Email</a>
+      <a href="https://linkedin.com/in/joshua-morrison04" target="_blank">LinkedIn</a>
+      <a href="https://github.com/joshmorrison04" target="_blank">GitHub</a>
+    </div>
+  </section>
+
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <div class="modal-title" id="mTitle">Project Title</div>
+        <div class="modal-sub" id="mSub">Stack summary</div>
+      </div>
+      <button class="close-btn" id="closeBtn">Close</button>
+    </div>
+    <p id="mConcept">Description.</p>
+    <p id="mHow">Description.</p>
+    <div class="modal-tags" id="mTags"></div>
+    <div class="modal-links" id="mLinks"></div>
+  </div>
+</div>
+
+<script>
+const projects = [
+  {
+    title: "The Yard Exchange",
+    sub: "Full-Stack Marketplace Web App — React, TypeScript, Supabase, Tailwind",
+    concept: "A full-stack marketplace platform connecting Howard University students with student business owners — authentication, role-based owner workflows, product listings, search/filtering, and a community feed.",
+    how: "Integrated AI-powered chat and recommendation features through serverless functions, with request validation, error handling, and fallback logic for reliability. Collaborated on a five-person team using Git/GitHub, and built an analytics dashboard for owners with engagement metrics, reviews, promotions, and product insights.",
+    tags: ["React", "TypeScript", "Supabase", "Tailwind"],
+    demo: "https://the-yard-exchange.vercel.app", demoLabel: "Live Demo"
+  },
+  {
+    title: "Emotional Blob AI",
+    sub: "AI-Augmented 3D Emotion Visualizer — React, Three.js, GLSL, Python, FastAPI, OpenAI, pgvector",
+    concept: "Extended a real-time 3D emotion visualizer with a Python/FastAPI backend that adds an LLM analysis path (gpt-4o-mini) alongside the original lexicon engine, reconciling a deterministic and a probabilistic read to drive the blob.",
+    how: "Built a RAG memory layer: journal entries are embedded with OpenAI embeddings, stored in pgvector, and retrieved by similarity search so new input is analyzed in the context of the user's past emotional entries. All LLM and embedding keys stay server-side in the FastAPI backend; the existing Vite frontend and Three.js/GLSL shader layer call the new service.",
+    tags: ["React", "Three.js", "Python", "FastAPI", "OpenAI", "pgvector"],
+    demo: "https://sentiment-blob.vercel.app", demoLabel: "Live Demo"
+  },
+  {
+    title: "AI Music Recommender",
+    sub: "LLM Recommendation App — Python, Google Gemini, Streamlit",
+    concept: "A recommendation app that parses user input, scores it against a song catalog by mood and genre, and ranks matches by similarity with confidence estimation.",
+    how: "Integrated Google Gemini to generate conversational explanations for each recommendation; delivered both CLI and Streamlit interfaces with input validation, logging, and pytest unit tests.",
+    tags: ["Python", "Google Gemini", "Streamlit"],
+    demo: "https://music-recommender-qkdjemcx2tviqmyg27wpj6.streamlit.app", demoLabel: "Live Demo"
+  },
+  {
+    title: "Luxury Hold AR",
+    sub: "Mobile WebAR Experience — React, TypeScript, Three.js, 8th Wall",
+    concept: "A mobile WebAR experience (iOS) that reimagines call hold time as an interactive 3D jazz lounge with live camera integration, animated characters, and spatial audio.",
+    how: "Engineered gaze-based interaction with raycasting to spotlight performers and rebalance positional audio in real time, with capability detection and fallbacks.",
+    tags: ["React", "TypeScript", "Three.js", "8th Wall"],
+    demo: "https://superb-empanada-5946dd.netlify.app", demoLabel: "Try it on iPhone"
+  }
+];
+
+const overlay = document.getElementById('overlay');
+document.querySelectorAll('.project').forEach(function(row){
+  row.addEventListener('click', function(){
+    const p = projects[row.dataset.project];
+    document.getElementById('mTitle').textContent = p.title;
+    document.getElementById('mSub').textContent = p.sub;
+    document.getElementById('mConcept').textContent = p.concept;
+    document.getElementById('mHow').textContent = p.how;
+    document.getElementById('mTags').innerHTML = p.tags.map(t => '<span class="tag">'+t+'</span>').join('');
+    document.getElementById('mLinks').innerHTML =
+      '<a href="'+p.demo+'" target="_blank">'+p.demoLabel+' →</a>';
+    overlay.classList.add('show');
+  });
+});
+document.getElementById('closeBtn').addEventListener('click', function(){ overlay.classList.remove('show'); });
+overlay.addEventListener('click', function(e){ if(e.target === overlay) overlay.classList.remove('show'); });
+</script>
+
+</body>
+</html>
